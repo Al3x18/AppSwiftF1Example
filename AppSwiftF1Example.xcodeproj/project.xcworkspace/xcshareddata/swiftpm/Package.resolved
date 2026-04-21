@@ -1,0 +1,33 @@
+{
+  "originHash" : "22a49db253e14147a608be41dd4d04cc331122a75f3a20abc968483a7ad1b070",
+  "pins" : [
+    {
+      "identity" : "swift-asn1",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-asn1.git",
+      "state" : {
+        "revision" : "9f542610331815e29cc3821d3b6f488db8715517",
+        "version" : "1.6.0"
+      }
+    },
+    {
+      "identity" : "swift-crypto",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-crypto.git",
+      "state" : {
+        "revision" : "95ba0316a9b733e92bb6b071255ff46263bbe7dc",
+        "version" : "3.15.1"
+      }
+    },
+    {
+      "identity" : "swiftf1telemetry",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Al3x18/SwiftF1Telemetry.git",
+      "state" : {
+        "revision" : "c443b3761657db508784789939ea30f14235a50b",
+        "version" : "0.4.3"
+      }
+    }
+  ],
+  "version" : 3
+}
