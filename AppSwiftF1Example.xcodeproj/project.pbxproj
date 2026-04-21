@@ -11,13 +11,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		FA32FD232F8EBA93006F7F00 /* AppSwiftF1Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "AppSwiftF1Example.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA32FD232F8EBA93006F7F00 /* AppSwiftF1Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AppSwiftF1Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		FA32FD252F8EBA93006F7F00 /* AppSwiftF1Example */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "AppSwiftF1Example";
+			path = AppSwiftF1Example;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -68,11 +68,11 @@
 			fileSystemSynchronizedGroups = (
 				FA32FD252F8EBA93006F7F00 /* AppSwiftF1Example */,
 			);
-			name = "AppSwiftF1Example";
+			name = AppSwiftF1Example;
 			packageProductDependencies = (
 				FA32FD332F8EBB99006F7F00 /* SwiftF1Telemetry */,
 			);
-			productName = "AppSwiftF1Example";
+			productName = AppSwiftF1Example;
 			productReference = FA32FD232F8EBA93006F7F00 /* AppSwiftF1Example.app */;
 			productType = "com.apple.product-type.application";
 		};
@@ -261,7 +261,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 3S4MD9XH9J;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -275,7 +275,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "dev.alexdepasquale.AppSwiftF1Example";
+				PRODUCT_BUNDLE_IDENTIFIER = dev.alexdepasquale.AppSwiftF1Example;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -293,7 +293,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = 3S4MD9XH9J;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -307,7 +307,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "dev.alexdepasquale.AppSwiftF1Example";
+				PRODUCT_BUNDLE_IDENTIFIER = dev.alexdepasquale.AppSwiftF1Example;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;

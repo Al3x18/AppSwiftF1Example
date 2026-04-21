@@ -61,7 +61,7 @@ private extension SingleDriverView {
                 QueryMenuField(
                     title: "Event",
                     selectionText: vm.query.event?.name ?? "Select event",
-                    isDisabled: vm.events.isEmpty
+                    isDisabled: vm.query.year == nil || vm.events.isEmpty
                 ) {
                     ForEach(vm.events, id: \.self) { event in
                         Button(event.displayName) {
@@ -73,24 +73,24 @@ private extension SingleDriverView {
 
             HStack(spacing: 12) {
                 QueryMenuField(
-                    title: "Driver",
-                    selectionText: vm.query.driver?.compactName ?? "Select driver",
-                    isDisabled: vm.drivers.isEmpty
-                ) {
-                    ForEach(vm.drivers, id: \.self) { driver in
-                        Button(driver.displayName) {
-                            vm.query.driver = driver
-                        }
-                    }
-                }
-                QueryMenuField(
                     title: "Session",
                     selectionText: vm.query.session?.compactName ?? "Select session",
-                    isDisabled: vm.sessions.isEmpty
+                    isDisabled: vm.query.event == nil || vm.sessions.isEmpty
                 ) {
                     ForEach(vm.sessions, id: \.self) { session in
                         Button(session.displayName) {
                             vm.query.session = session
+                        }
+                    }
+                }
+                QueryMenuField(
+                    title: "Driver",
+                    selectionText: vm.query.driver?.compactName ?? "Select driver",
+                    isDisabled: vm.query.session == nil || vm.drivers.isEmpty
+                ) {
+                    ForEach(vm.drivers, id: \.self) { driver in
+                        Button(driver.displayName) {
+                            vm.query.driver = driver
                         }
                     }
                 }
@@ -99,11 +99,8 @@ private extension SingleDriverView {
             Button {
                 Task { await vm.load() }
             } label: {
-                HStack(spacing: 8) {
-                    if vm.isBusy { ProgressView().controlSize(.small) }
-                    Text(vm.isLoading ? "Loading…" : "Load Fastest Lap")
-                        .fontWeight(.semibold)
-                }
+                Text("Load Fastest Lap")
+                    .fontWeight(.semibold)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
             }

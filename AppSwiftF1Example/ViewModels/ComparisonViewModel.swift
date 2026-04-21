@@ -48,8 +48,10 @@ final class ComparisonViewModel {
         do {
             let fetched = try await client.availableYears().sorted()
             years = fetched
-            query.year = fetched.last
-            await reloadEvents()
+            query.year = nil
+            events = []
+            sessions = []
+            drivers = []
         } catch {
             errorMessage = String(describing: error)
         }
@@ -60,6 +62,10 @@ final class ComparisonViewModel {
             events = []
             sessions = []
             drivers = []
+            query.event = nil
+            query.session = nil
+            query.referenceDriver = nil
+            query.comparedDriver = nil
             return
         }
 
@@ -70,8 +76,12 @@ final class ComparisonViewModel {
         do {
             let fetched = try await client.availableEvents(in: year)
             events = fetched
-            query.event = fetched.first
-            await reloadSessions()
+            query.event = nil
+            sessions = []
+            drivers = []
+            query.session = nil
+            query.referenceDriver = nil
+            query.comparedDriver = nil
         } catch {
             errorMessage = String(describing: error)
         }
@@ -81,6 +91,9 @@ final class ComparisonViewModel {
         guard let year = query.year, let event = query.event else {
             sessions = []
             drivers = []
+            query.session = nil
+            query.referenceDriver = nil
+            query.comparedDriver = nil
             return
         }
 
@@ -91,8 +104,10 @@ final class ComparisonViewModel {
         do {
             let fetched = try await client.availableSessions(in: year, event: event.name)
             sessions = fetched
-            query.session = fetched.first
-            await reloadDrivers()
+            query.session = nil
+            drivers = []
+            query.referenceDriver = nil
+            query.comparedDriver = nil
         } catch {
             errorMessage = String(describing: error)
         }
@@ -105,6 +120,8 @@ final class ComparisonViewModel {
             let session = query.session
         else {
             drivers = []
+            query.referenceDriver = nil
+            query.comparedDriver = nil
             return
         }
 
@@ -122,8 +139,8 @@ final class ComparisonViewModel {
                 (Int(lhs.driverNumber) ?? .max) < (Int(rhs.driverNumber) ?? .max)
             }
             drivers = sorted
-            query.referenceDriver = sorted.first
-            query.comparedDriver = sorted.dropFirst().first ?? sorted.first
+            query.referenceDriver = nil
+            query.comparedDriver = nil
         } catch {
             errorMessage = String(describing: error)
         }

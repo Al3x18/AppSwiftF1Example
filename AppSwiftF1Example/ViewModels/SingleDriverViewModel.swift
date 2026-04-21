@@ -44,8 +44,10 @@ final class SingleDriverViewModel {
         do {
             let fetched = try await client.availableYears().sorted()
             years = fetched
-            query.year = fetched.last
-            await reloadEvents()
+            query.year = nil
+            events = []
+            sessions = []
+            drivers = []
         } catch {
             errorMessage = String(describing: error)
         }
@@ -56,6 +58,9 @@ final class SingleDriverViewModel {
             events = []
             sessions = []
             drivers = []
+            query.event = nil
+            query.session = nil
+            query.driver = nil
             return
         }
 
@@ -66,8 +71,11 @@ final class SingleDriverViewModel {
         do {
             let fetched = try await client.availableEvents(in: year)
             events = fetched
-            query.event = fetched.first
-            await reloadSessions()
+            query.event = nil
+            sessions = []
+            drivers = []
+            query.session = nil
+            query.driver = nil
         } catch {
             errorMessage = String(describing: error)
         }
@@ -77,6 +85,8 @@ final class SingleDriverViewModel {
         guard let year = query.year, let event = query.event else {
             sessions = []
             drivers = []
+            query.session = nil
+            query.driver = nil
             return
         }
 
@@ -87,8 +97,9 @@ final class SingleDriverViewModel {
         do {
             let fetched = try await client.availableSessions(in: year, event: event.name)
             sessions = fetched
-            query.session = fetched.first
-            await reloadDrivers()
+            query.session = nil
+            drivers = []
+            query.driver = nil
         } catch {
             errorMessage = String(describing: error)
         }
@@ -101,6 +112,7 @@ final class SingleDriverViewModel {
             let session = query.session
         else {
             drivers = []
+            query.driver = nil
             return
         }
 
@@ -117,7 +129,7 @@ final class SingleDriverViewModel {
             drivers = fetched.sorted { lhs, rhs in
                 (Int(lhs.driverNumber) ?? .max) < (Int(rhs.driverNumber) ?? .max)
             }
-            query.driver = drivers.first
+            query.driver = nil
         } catch {
             errorMessage = String(describing: error)
         }

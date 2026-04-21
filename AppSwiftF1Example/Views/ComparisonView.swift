@@ -60,7 +60,7 @@ private extension ComparisonView {
                 QueryMenuField(
                     title: "Event",
                     selectionText: vm.query.event?.name ?? "Select event",
-                    isDisabled: vm.events.isEmpty
+                    isDisabled: vm.query.year == nil || vm.events.isEmpty
                 ) {
                     ForEach(vm.events, id: \.self) { event in
                         Button(event.displayName) {
@@ -70,11 +70,23 @@ private extension ComparisonView {
                 }
             }
 
+            QueryMenuField(
+                title: "Session",
+                selectionText: vm.query.session?.compactName ?? "Select session",
+                isDisabled: vm.query.event == nil || vm.sessions.isEmpty
+            ) {
+                ForEach(vm.sessions, id: \.self) { session in
+                    Button(session.displayName) {
+                        vm.query.session = session
+                    }
+                }
+            }
+
             HStack(spacing: 12) {
                 QueryMenuField(
                     title: "Driver A",
                     selectionText: vm.query.referenceDriver?.compactName ?? "Select driver",
-                    isDisabled: vm.drivers.isEmpty
+                    isDisabled: vm.query.session == nil || vm.drivers.isEmpty
                 ) {
                     ForEach(vm.drivers, id: \.self) { driver in
                         Button(driver.displayName) {
@@ -85,7 +97,7 @@ private extension ComparisonView {
                 QueryMenuField(
                     title: "Driver B",
                     selectionText: vm.query.comparedDriver?.compactName ?? "Select driver",
-                    isDisabled: vm.drivers.isEmpty
+                    isDisabled: vm.query.referenceDriver == nil || vm.drivers.isEmpty
                 ) {
                     ForEach(vm.drivers, id: \.self) { driver in
                         Button(driver.displayName) {
@@ -95,26 +107,11 @@ private extension ComparisonView {
                 }
             }
 
-            QueryMenuField(
-                title: "Session",
-                selectionText: vm.query.session?.compactName ?? "Select session",
-                isDisabled: vm.sessions.isEmpty
-            ) {
-                ForEach(vm.sessions, id: \.self) { session in
-                    Button(session.displayName) {
-                        vm.query.session = session
-                    }
-                }
-            }
-
             Button {
                 Task { await vm.load() }
             } label: {
-                HStack(spacing: 8) {
-                    if vm.isBusy { ProgressView().controlSize(.small) }
-                    Text(vm.isLoading ? "Loading…" : "Compare Fastest Laps")
-                        .fontWeight(.semibold)
-                }
+                Text("Compare Fastest Laps")
+                    .fontWeight(.semibold)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
             }
